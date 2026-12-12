@@ -2,10 +2,37 @@
 <div class="row">
  <div class="col-12">
  <div class="shadow p-4 rounded">
+  @if (editing()) {
+  <div class="mb-3">
+    <label class="form-label">Titolo</label>
+    <input class="form-control" [(ngModel)]="editData.title" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Descrizione</label>
+    <textarea class="form-control" [(ngModel)]="editData.description"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Canale</label>
+    <select class="form-select" [(ngModel)]="editData.streaming_channel">
+      <option [ngValue]="null">Nessuno</option>
+      @for (ch of channels(); track ch.id) {
+      <option [ngValue]="ch.id">{{ ch.name }}</option>
+      }
+    </select>
+  </div>
+  <button class="btn btn-success" (click)="saveMovie()">Salva</button>
+  <button class="btn btn-secondary ms-2" (click)="cancelEdit()">Annulla</button>
+  } @else {
   <h2 class="fw-bold">{{ movie()!.title }}</h2>
   <hr />
   <p>{{ movie()!.description }}</p>
+  @if (channel()) {
+  <p><strong>Canale:</strong> {{ channel()!.name }}</p>
+  }
   <a routerLink="/movies" class="btn btn-secondary">Torna alla lista</a>
+  <button class="btn btn-primary ms-2" (click)="startEdit()">Modifica</button>
+  <button class="btn btn-danger ms-2" (click)="deleteMovie()">Elimina</button>
+  }
  </div>
  </div>
 </div>
