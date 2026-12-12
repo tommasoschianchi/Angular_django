@@ -15,3 +15,30 @@
  </div>
  </div>
 </div>
+
+<div class="row mt-4">
+ <div class="col-12">
+ <div class="shadow p-4 rounded">
+  <h2 class="fw-bold">Aggiungi film</h2>
+  <hr />
+  <div class="mb-3">
+    <label class="form-label">Titolo</label>
+    <input class="form-control" [(ngModel)]="newMovie.title" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Descrizione</label>
+    <textarea class="form-control" [(ngModel)]="newMovie.description"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Canale</label>
+    <select class="form-select" [(ngModel)]="newMovie.streaming_channel">
+      <option [ngValue]="null">Nessuno</option>
+      @for (ch of channels(); track ch.id) {
+      <option [ngValue]="ch.id">{{ ch.name }}</option>
+      }
+    </select>
+  </div>
+  <button class="btn btn-success" (click)="onCreateMovie()" [disabled]="!newMovie.title">Aggiungi</button>
+ </div>
+ </div>
+</div>

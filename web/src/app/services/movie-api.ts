@@ -28,6 +28,9 @@ export class MovieApi {
   deleteMovie(movieId: number): Observable<Movie> {
     return this.http.delete<Movie>(`${this.MOVIE_API_URL}/${movieId}/`);
   }
+  createMovie(movie: Partial<Movie>): Observable<Movie> {
+    return this.http.post<Movie>(`${this.MOVIE_API_URL}/`, movie);
+  }
   updateMovie(movie: Movie): Observable<Movie> {
     return this.http.put<Movie>(`${this.BASE_API_URL}/movies/${movie.id}/`, movie);
   }
