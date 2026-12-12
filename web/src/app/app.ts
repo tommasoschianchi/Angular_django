@@ -1,5 +1,7 @@
-import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { Auth } from './auth/auth';
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
@@ -8,5 +10,19 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('web');
+  private auth = inject(Auth);
+  private router = inject(Router);
+
+  get isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
+
+  logout(): void {
+    this.auth.logout().subscribe({
+      next: () => {
+        localStorage.removeItem('token');
+        this.router.navigate(['auth', 'login']);
+      },
+    });
+  }
 }

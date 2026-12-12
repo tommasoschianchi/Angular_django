@@ -2,7 +2,14 @@
  color: #464c52;
  box-sizing: border-box;
 }
+.btn-logout {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+}
 #headerBackground {
+    position: relative;
     background: url('/img/netflix-background.jpg') center;
     background-size: cover;
     opacity: 0.9;
