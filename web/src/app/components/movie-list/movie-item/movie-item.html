@@ -1,0 +1,8 @@
+<a [routerLink]="['/movies', movie().id]" class="text-decoration-none text-reset">
+<div class="card d-flex w-100">
+ <div class="card-body">
+ <h3 class="card-title">{{ movie().title }}</h3>
+ <p class="card-text text-break">{{ movie().description }}</p>
+ </div>
+</div>
+</a>

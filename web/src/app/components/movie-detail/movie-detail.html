@@ -1,0 +1,12 @@
+@if (movie()) {
+<div class="row">
+ <div class="col-12">
+ <div class="shadow p-4 rounded">
+  <h2 class="fw-bold">{{ movie()!.title }}</h2>
+  <hr />
+  <p>{{ movie()!.description }}</p>
+  <a routerLink="/movies" class="btn btn-secondary">Torna alla lista</a>
+ </div>
+ </div>
+</div>
+}

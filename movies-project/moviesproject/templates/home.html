@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Homepage{% endblock %}
+{% block content %}
+    <h1>Welcome!</h1>
+    <p>Hello World!</p>
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+    {% else %}
+        <form action="{% url 'social:begin' 'google-oauth2' %}" 
+        method="post">
+            {% csrf_token %}
+            <p><input type='submit' value='login'></p>
+        </form>
+    {% endif %}
+{% endblock %}
